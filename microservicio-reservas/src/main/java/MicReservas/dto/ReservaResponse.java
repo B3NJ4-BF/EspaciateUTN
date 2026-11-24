@@ -4,10 +4,6 @@ import MicReservas.Reserva;
 import MicReservas.model.EstadoReserva;
 import java.time.LocalDateTime;
 
-   
-                                                               
-                                                                                      
-   
 public record ReservaResponse(
         Long id,
         Integer usuarioId,
@@ -20,7 +16,7 @@ public record ReservaResponse(
         LocalDateTime fechaHoraFin,
         EstadoReserva estado
 ) {
-                                                                                  
+
     public static ReservaResponse desde(Reserva r) {
         return new ReservaResponse(r.getId(), r.getUsuarioId(), r.getNombreUsuario(),
                 r.getRolUsuario(), r.getEspacioId(), r.getTipoEspacio(),

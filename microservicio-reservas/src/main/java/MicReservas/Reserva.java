@@ -4,23 +4,17 @@ import MicReservas.model.EstadoReserva;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
-   
-                                                                         
-                                                                                     
-   
 @Entity
 @Table(name = "reservas", indexes = {
         @Index(name = "idx_reserva_espacio_inicio", columnList = "espacio_id, fecha_hora_inicio"),
         @Index(name = "idx_reserva_usuario_estado", columnList = "usuario_id, estado")
 })
 public class Reserva {
-                                                                                     
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-                                                                                
-                                                                                 
     @Column(name = "usuario_id", nullable = false)
     private Integer usuarioId;
 
@@ -30,7 +24,6 @@ public class Reserva {
     @Column(name = "rol_usuario", nullable = false, length = 20)
     private String rolUsuario;
 
-                                                                                          
     @Column(name = "espacio_id", nullable = false)
     private Integer espacioId;
 
@@ -46,25 +39,18 @@ public class Reserva {
     @Column(name = "fecha_hora_fin", nullable = false)
     private LocalDateTime fechaHoraFin;
 
-                                                                                  
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private EstadoReserva estado;
 
-                                                                                  
-                                                                                     
-                                                                                  
     @Column(name = "google_calendar_event_id", length = 255)
     private String googleCalendarEventId;
 
     @Version
     private Long version;
 
-                                                                                       
-                                                                                      
     protected Reserva() {}
 
-                                                                                             
     public Reserva(Integer usuarioId, String nombreUsuario, String rolUsuario,
                    Integer espacioId, String tipoEspacio, Integer cantidadEstudiantes,
                    LocalDateTime fechaHoraInicio, LocalDateTime fechaHoraFin) {
@@ -76,13 +62,10 @@ public class Reserva {
         this.cantidadEstudiantes = cantidadEstudiantes;
         this.fechaHoraInicio = fechaHoraInicio;
         this.fechaHoraFin = fechaHoraFin;
-                                                                                       
-                                                                                     
+
         this.estado = EstadoReserva.ACTIVA;
     }
 
-                                                                                
-                                                          
     public void modificar(String tipoEspacio, Integer cantidadEstudiantes,
                           LocalDateTime fechaHoraInicio, LocalDateTime fechaHoraFin) {
         this.tipoEspacio = tipoEspacio;
@@ -91,11 +74,8 @@ public class Reserva {
         this.fechaHoraFin = fechaHoraFin;
     }
 
-                                                                                      
     public void cancelar() { this.estado = EstadoReserva.CANCELADA; }
 
-                                                                                   
-                                                                                   
     public Long getId() { return id; }
     public Integer getUsuarioId() { return usuarioId; }
     public String getNombreUsuario() { return nombreUsuario; }

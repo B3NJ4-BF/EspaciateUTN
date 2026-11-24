@@ -24,22 +24,16 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 
-   
-                                       
-                                                                                  
-   
 @ExtendWith(MockitoExtension.class)
 class ReservaServiceTest {
-                                                                                     
+
     @Mock ReservaRepository repository;
     ReservaService service;
     MockRestServiceServer usuariosServer;
     MockRestServiceServer espaciosServer;
 
-                                                                                  
     private static final LocalDateTime AHORA = LocalDateTime.of(2026, 11, 4, 8, 0);
 
-                                                                   
     @BeforeEach void setUp() {
         Clock clock = Clock.fixed(AHORA.atZone(ZoneId.systemDefault()).toInstant(), ZoneId.systemDefault());
         RestClient.Builder usuariosBuilder = RestClient.builder().baseUrl("http://usuarios-test");
@@ -49,7 +43,6 @@ class ReservaServiceTest {
         service = new ReservaService(repository, clock, usuariosBuilder.build(), espaciosBuilder.build());
     }
 
-                                                                                                         
     private void validarUsuarioYEspacioRemotos(int veces) { validarUsuarioYEspacioRemotos(veces, "LABORATORIO"); }
 
     private void validarUsuarioYEspacioRemotos(int veces, String tipoEspacio) {
@@ -63,7 +56,6 @@ class ReservaServiceTest {
         }
     }
 
-                                                      
     @Test void rechazaReservaConMenosDeTresHoras() {
         LocalDateTime inicio = AHORA.plusHours(2);
         var request = new CrearReservaRequest(1, 10, 5, inicio);
@@ -72,7 +64,6 @@ class ReservaServiceTest {
         verify(repository, never()).save(any());
     }
 
-                                                                       
     @Test void rechazaAulaGeneralConMenosDeCincoEstudiantes() {
         LocalDateTime inicio = AHORA.plusHours(5);
         var request = new CrearReservaRequest(1, 10, 4, inicio);
@@ -81,7 +72,6 @@ class ReservaServiceTest {
         verify(repository, never()).save(any());
     }
 
-                                                                
     @Test void rechazaCuartaReservaActivaDelUsuario() {
         LocalDateTime inicio = AHORA.plusHours(5);
         var request = new CrearReservaRequest(1, 10, 5, inicio);
@@ -91,7 +81,6 @@ class ReservaServiceTest {
         verify(repository, never()).save(any());
     }
 
-                                                                     
     @Test void rechazaReservaQueSeSuperponeConOtraActiva() {
         LocalDateTime inicio = AHORA.plusHours(5);
         var request = new CrearReservaRequest(1, 10, 5, inicio);
@@ -103,16 +92,14 @@ class ReservaServiceTest {
         verify(repository, never()).save(any());
     }
 
-                                                                        
     @Test void rechazaEstudianteQueIntentaReservarConMasDe24Horas() {
-        LocalDateTime inicio = AHORA.plusHours(33);                                                
+        LocalDateTime inicio = AHORA.plusHours(33);
         var request = new CrearReservaRequest(1, 10, 5, inicio);
         validarUsuarioYEspacioRemotos(1);
         assertThrows(ReglaNegocioException.class, () -> service.crear(request));
         verify(repository, never()).save(any());
     }
 
-                                                                            
     @Test void permiteCancelarExactamenteSeisHorasAntes() {
         LocalDateTime inicio = AHORA.plusHours(6);
         Reserva existente = new Reserva(1, "Ana", "ESTUDIANTE", 10,
@@ -133,13 +120,12 @@ class ReservaServiceTest {
     }
 
     @Test void permiteDosReservasConsecutivasDelMismoUsuarioEnElMismoEspacio() {
-        LocalDateTime primeraHora = AHORA.plusHours(3);                 
-        LocalDateTime segundaHora = primeraHora.plusHours(1);                 
+        LocalDateTime primeraHora = AHORA.plusHours(3);
+        LocalDateTime segundaHora = primeraHora.plusHours(1);
 
         var primeraRequest = new CrearReservaRequest(1, 10, 5, primeraHora);
         var segundaRequest = new CrearReservaRequest(1, 10, 5, segundaHora);
 
-                                                                          
         when(repository.countByUsuarioIdAndEstado(1, EstadoReserva.ACTIVA)).thenReturn(0L, 1L);
         when(repository.existeSuperposicion(eq(10), any(LocalDateTime.class),
                 any(LocalDateTime.class), eq(EstadoReserva.ACTIVA), isNull())).thenReturn(false);
@@ -170,8 +156,7 @@ class ReservaServiceTest {
     }
     @Test void rechazaUsuarioInexistenteConErrorDeValidacion() {
         LocalDateTime inicio = AHORA.plusHours(5);
-        var request = new CrearReservaRequest(999, "Ana", "ESTUDIANTE", 10,
-                "LABORATORIO", 5, inicio);
+        var request = new CrearReservaRequest(999, 10, 5, inicio);
         usuariosServer.expect(requestTo("http://usuarios-test/api/usuarios/999"))
                 .andRespond(withStatus(HttpStatus.NOT_FOUND));
         ReglaNegocioException ex = assertThrows(ReglaNegocioException.class, () -> service.crear(request));
@@ -181,8 +166,7 @@ class ReservaServiceTest {
 
     @Test void rechazaEspacioInexistenteConErrorDeValidacion() {
         LocalDateTime inicio = AHORA.plusHours(5);
-        var request = new CrearReservaRequest(1, "Ana", "ESTUDIANTE", 999,
-                "LABORATORIO", 5, inicio);
+        var request = new CrearReservaRequest(1, 999, 5, inicio);
         usuariosServer.expect(requestTo("http://usuarios-test/api/usuarios/1"))
                 .andRespond(withSuccess("{\"id\":1,\"nombre\":\"Ana\",\"apellido\":\"Perez\",\"rol\":\"ESTUDIANTE\"}", MediaType.APPLICATION_JSON));
         espaciosServer.expect(requestTo("http://espacios-test/api/v1/espacios/999"))
@@ -191,7 +175,6 @@ class ReservaServiceTest {
         assertEquals(HttpStatus.BAD_REQUEST, ex.getStatus());
         verify(repository, never()).save(any());
     }
-
 
     @Test void cancelaTodasLasReservasActivasDeUnUsuarioYConservaLasHistoricas() {
         LocalDateTime inicio = AHORA.plusDays(1);

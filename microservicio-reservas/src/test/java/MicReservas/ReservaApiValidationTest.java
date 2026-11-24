@@ -23,9 +23,9 @@ class ReservaApiValidationTest {
 
     private String json(String usuarioId, String espacioId, String cantidad, String rol, String tipo) {
         return """
-            {"usuarioId":%s,"nombreUsuario":"Ana","rolUsuario":"%s","espacioId":%s,
-             "tipoEspacio":"%s","cantidadEstudiantes":%s,"fechaHoraInicio":"2026-11-10T14:00:00"}
-            """.formatted(usuarioId, rol, espacioId, tipo, cantidad);
+            {"usuarioId":%s,"espacioId":%s,"cantidadEstudiantes":%s,
+             "fechaHoraInicio":"2026-11-10T14:00:00"}
+            """.formatted(usuarioId, espacioId, cantidad);
     }
 
     @Test void rechazaUsuarioIdNegativo() throws Exception {
@@ -50,32 +50,6 @@ class ReservaApiValidationTest {
         mvc.perform(post("/api/reservas").contentType(MediaType.APPLICATION_JSON)
             .content(json("1", "10", "\"cinco\"", "ESTUDIANTE", "LABORATORIO")))
             .andExpect(status().isBadRequest());
-    }
-
-    @Test void rechazaRolInventado() throws Exception {
-        mvc.perform(post("/api/reservas").contentType(MediaType.APPLICATION_JSON)
-            .content(json("1", "10", "5", "INVITADO", "LABORATORIO")))
-            .andExpect(status().isBadRequest());
-    }
-
-    @Test void rechazaTipoEspacioVacio() throws Exception {
-        mvc.perform(post("/api/reservas").contentType(MediaType.APPLICATION_JSON)
-            .content(json("1", "10", "5", "ESTUDIANTE", "")))
-            .andExpect(status().isBadRequest());
-    }
-
-    @Test void rechazaTipoEspacioInexistente() throws Exception {
-        mvc.perform(post("/api/reservas").contentType(MediaType.APPLICATION_JSON)
-            .content(json("1", "10", "5", "ESTUDIANTE", "CANCHA")))
-            .andExpect(status().isBadRequest());
-    }
-
-    @Test void rechazaNombreVacio() throws Exception {
-        mvc.perform(post("/api/reservas").contentType(MediaType.APPLICATION_JSON)
-            .content("""
-              {"usuarioId":1,"nombreUsuario":" ","rolUsuario":"ESTUDIANTE","espacioId":10,
-               "tipoEspacio":"LABORATORIO","cantidadEstudiantes":5,"fechaHoraInicio":"2026-11-10T14:00:00"}
-              """)).andExpect(status().isBadRequest());
     }
 
     @Test void rechazaFechaConFormatoInvalido() throws Exception {
@@ -110,21 +84,6 @@ class ReservaApiValidationTest {
     @Test void rechazaUsuarioIdConLetras() throws Exception {
         mvc.perform(post("/api/reservas").contentType(MediaType.APPLICATION_JSON)
             .content(json("\"uno\"", "10", "5", "ESTUDIANTE", "LABORATORIO")))
-            .andExpect(status().isBadRequest());
-    }
-
-    @Test void rechazaNombreNulo() throws Exception {
-        mvc.perform(post("/api/reservas").contentType(MediaType.APPLICATION_JSON)
-            .content("""
-              {"usuarioId":1,"nombreUsuario":null,"rolUsuario":"ESTUDIANTE","espacioId":10,
-               "tipoEspacio":"LABORATORIO","cantidadEstudiantes":5,"fechaHoraInicio":"2026-11-10T14:00:00"}
-              """))
-            .andExpect(status().isBadRequest());
-    }
-
-    @Test void rechazaRolVacio() throws Exception {
-        mvc.perform(post("/api/reservas").contentType(MediaType.APPLICATION_JSON)
-            .content(json("1", "10", "5", "", "LABORATORIO")))
             .andExpect(status().isBadRequest());
     }
 

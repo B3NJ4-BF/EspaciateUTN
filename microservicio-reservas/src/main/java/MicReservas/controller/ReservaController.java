@@ -28,11 +28,8 @@ public class ReservaController {
     @Value("${internal.api.token:dev-internal-token-change-me}")
     private String internalToken;
 
-                                                                                   
     public ReservaController(ReservaService service) { this.service = service; }
 
-                                                                        
-                                                                                              
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public ReservaResponse crear(@Valid @RequestBody CrearReservaRequest request,
@@ -44,13 +41,11 @@ public class ReservaController {
         return ReservaResponse.desde(service.crear(request, usuarioId(jwt), admin));
     }
 
-                                                                       
     @GetMapping("/{id}")
     public ReservaResponse buscar(@PathVariable @Positive(message = "El ID debe ser positivo") Long id) {
         return ReservaResponse.desde(service.buscarPorId(id));
     }
 
-                                                                                  
     @GetMapping
     public List<ReservaResponse> listar(
             @RequestParam(required = false) @Positive(message = "El usuarioId debe ser positivo") Integer usuarioId,
@@ -62,7 +57,6 @@ public class ReservaController {
                 .stream().map(ReservaResponse::desde).toList();
     }
 
-                                                               
     @PutMapping("/{id}")
     public ReservaResponse modificar(@PathVariable @Positive(message = "El ID debe ser positivo") Long id,
                                      @Valid @RequestBody ModificarReservaRequest request,
@@ -72,7 +66,6 @@ public class ReservaController {
         return ReservaResponse.desde(service.modificar(id, request, usuarioId(jwt), admin));
     }
 
-                                                                                 
     @PatchMapping("/{id}/cancelacion")
     public ReservaResponse cancelar(@PathVariable @Positive(message = "El ID debe ser positivo") Long id,
                                     @AuthenticationPrincipal Jwt jwt, Authentication authentication) {
@@ -113,5 +106,5 @@ public class ReservaController {
         }
         return null;
     }
-    
+
 }

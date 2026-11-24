@@ -1,0 +1,4 @@
+MicReservas\repository\CalendarOutboxRepositoryTest.class
+MicReservas\service\ReservaServiceTest.class
+MicReservas\ReservaApiValidationTest.class
+MicReservas\service\CalendarOutboxServiceTest.class
