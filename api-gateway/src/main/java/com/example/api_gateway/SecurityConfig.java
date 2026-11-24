@@ -15,32 +15,30 @@ import org.springframework.security.oauth2.server.resource.authentication.JwtAut
 import org.springframework.security.oauth2.server.resource.authentication.ReactiveJwtAuthenticationConverterAdapter;
 import org.springframework.http.HttpMethod;
 
-@Configuration 
+@Configuration
 public class SecurityConfig {
 
-    @Bean 
+    @Bean
     public SecurityWebFilterChain securityFilterChain(ServerHttpSecurity http) {
-        return http                                                                                                  
-                .csrf(csrf -> csrf.disable())                                                  
+        return http
+                .csrf(csrf -> csrf.disable())
                 .authorizeExchange(auth -> auth
 
-                    //Permisos para los roles :P
                     .pathMatchers(HttpMethod.POST, "/api/usuarios", "/api/usuarios/")
-                        .hasRole("ADMIN") 
-                    
+                        .hasRole("ADMIN")
+
                     .pathMatchers(HttpMethod.GET, "/api/usuarios/*")
                         .hasRole("ADMIN")
 
                     .pathMatchers(HttpMethod.GET, "/api/usuarios")
                         .hasRole("ADMIN")
 
-                    // La eliminación de usuarios dispara la cancelación coordinada de reservas.
                     .pathMatchers(HttpMethod.DELETE, "/api/usuarios/*")
                         .hasRole("ADMIN")
 
                     .pathMatchers(HttpMethod.POST, "/api/reservas")
                         .hasAnyRole("ADMIN", "DOCENTE", "ESTUDIANTE")
-                                                                                                                                                   
+
                     .pathMatchers(HttpMethod.GET, "/api/reservas", "/api/reservas/*")
                         .hasRole("ADMIN")
 
@@ -57,7 +55,7 @@ public class SecurityConfig {
                         "/api/v1/espacios/tipo/*",
                         "/api/v1/espacios/buscar")
                         .hasAnyRole("ADMIN", "DOCENTE", "ESTUDIANTE")
-                    
+
                     .pathMatchers(HttpMethod.POST, "/api/v1/espacios")
                         .hasRole("ADMIN")
 
@@ -69,30 +67,28 @@ public class SecurityConfig {
 
                     .pathMatchers(HttpMethod.DELETE, "/api/v1/espacios/*")
                         .hasRole("ADMIN")
-                    
+
                     .anyExchange().denyAll()
                 )
-                                                   
-                // Configuracion de OAuth2 Resource Server con JWT 
+
                 .oauth2ResourceServer(oauth2 -> oauth2
                     .jwt(jwt -> jwt
                         .jwtAuthenticationConverter(
-                            //adaptador para webflux
-                            new ReactiveJwtAuthenticationConverterAdapter(jwtAuthenticationConverter()) 
+
+                            new ReactiveJwtAuthenticationConverterAdapter(jwtAuthenticationConverter())
                         )
                     )
                 )
                 .build();
     }
 
-    //convierte los roles de Keycloak a roles de Spring Security
     @Bean
     public Converter<Jwt, AbstractAuthenticationToken> jwtAuthenticationConverter() {
         return jwt -> {
             Map<String, List<String>> realmAccess = jwt.getClaim("realm_access");
             List<String> roles = realmAccess == null ? List.of() : realmAccess.getOrDefault("roles", List.of());
             List<SimpleGrantedAuthority> authorities = roles.stream()
-                    //normaliza los roles
+
                     .map(rol -> rol.toUpperCase(java.util.Locale.ROOT))
                     .map(rol -> "ADMINISTRADOR".equals(rol) ? "ADMIN" : rol)
                     .map(rol -> new SimpleGrantedAuthority("ROLE_" + rol))

@@ -35,8 +35,7 @@ class GatewayAuthorizationTest {
     }
 
     @Test void estudiantePuedeAccederAUnaRutaDeConsultaDeEspacios() {
-                                                                                  
-                                                                                      
+
         client.mutateWith(mockJwt().authorities(
                 List.of(new SimpleGrantedAuthority("ROLE_ESTUDIANTE"))))
             .get().uri("/api/v1/espacios")
@@ -76,8 +75,7 @@ class GatewayAuthorizationTest {
     }
 
     @Test void adminPuedeIntentarCrearUsuarios() {
-                                                                                          
-                                                                    
+
         client.mutateWith(mockJwt().authorities(
                 List.of(new SimpleGrantedAuthority("ROLE_ADMIN"))))
             .post().uri("/api/usuarios")
@@ -120,7 +118,6 @@ class GatewayAuthorizationTest {
                 org.junit.jupiter.api.Assertions.assertNotEquals(403, code);
             });
     }
-
 
     @Test void estudianteNoPuedeEliminarUsuarios() {
         client.mutateWith(mockJwt().authorities(
