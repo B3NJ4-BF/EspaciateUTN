@@ -1,0 +1,15 @@
+com\utn\espacios\dto\CambiarEstadoRequestDTO.class
+com\utn\espacios\dto\EspacioRequestDTO.class
+com\utn\espacios\exception\GlobalExceptionHandler.class
+com\utn\espacios\service\EspacioServiceImpl.class
+com\utn\espacios\entity\EstadoEspacio.class
+com\utn\espacios\EspaciosApplication.class
+com\utn\espacios\entity\Espacio.class
+com\utn\espacios\repository\EspacioRepository.class
+com\utn\espacios\dto\EspacioResponseDTO.class
+com\utn\espacios\exception\BadRequestException.class
+com\utn\espacios\service\EspacioService.class
+com\utn\espacios\exception\ResourceNotFoundException.class
+com\utn\espacios\controller\EspacioController.class
+com\utn\espacios\dto\ErrorResponseDTO.class
+com\utn\espacios\entity\TipoEspacio.class

@@ -93,9 +93,6 @@ public class EspacioController {
         return ResponseEntity.ok(espacioService.cambiarEstado(id, request.estado()));
     }
 
-       
-                                                                                  
-       
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> eliminarLogicamente(@PathVariable @Positive(message = "El ID debe ser positivo") Long id) {
         espacioService.eliminarEspacio(id);

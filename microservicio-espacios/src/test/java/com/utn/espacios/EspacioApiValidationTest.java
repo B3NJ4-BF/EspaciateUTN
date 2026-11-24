@@ -119,6 +119,4 @@ class EspacioApiValidationTest {
         mvc.perform(get("/api/v1/espacios/-1")).andExpect(status().isBadRequest());
     }
 
-
-
 }

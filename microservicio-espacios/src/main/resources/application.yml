@@ -26,7 +26,6 @@ spring:
     init:
       mode: always
 
-
 reservas:
   service:
     url: ${RESERVAS_SERVICE_URL:http://localhost:8081}

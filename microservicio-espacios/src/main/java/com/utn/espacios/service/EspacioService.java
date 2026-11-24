@@ -21,7 +21,7 @@ public interface EspacioService {
     List<EspacioResponseDTO> listarPorTipo(TipoEspacio tipoEspacio);
 
     EspacioResponseDTO cambiarEstado(Long id, EstadoEspacio nuevoEstado);
-    
+
     void eliminarEspacio(Long id);
 
     List<EspacioResponseDTO> buscarDisponiblesPorFiltro(

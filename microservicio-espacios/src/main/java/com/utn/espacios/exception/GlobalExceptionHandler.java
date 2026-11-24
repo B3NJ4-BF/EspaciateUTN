@@ -81,7 +81,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponseDTO> manejarErrorGeneral(
             Exception ex, HttpServletRequest request) {
-                                                                      
+
         return construirRespuesta(HttpStatus.INTERNAL_SERVER_ERROR,
                 "Ocurrió un error interno al procesar la solicitud.", Map.of(), request);
     }

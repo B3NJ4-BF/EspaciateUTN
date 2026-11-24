@@ -1,0 +1,15 @@
+C:\Users\benja\OneDrive\Desktop\Entrega\EspaciateUTN-main\microservicio-espacios\src\main\java\com\utn\espacios\controller\EspacioController.java
+C:\Users\benja\OneDrive\Desktop\Entrega\EspaciateUTN-main\microservicio-espacios\src\main\java\com\utn\espacios\dto\CambiarEstadoRequestDTO.java
+C:\Users\benja\OneDrive\Desktop\Entrega\EspaciateUTN-main\microservicio-espacios\src\main\java\com\utn\espacios\dto\ErrorResponseDTO.java
+C:\Users\benja\OneDrive\Desktop\Entrega\EspaciateUTN-main\microservicio-espacios\src\main\java\com\utn\espacios\dto\EspacioRequestDTO.java
+C:\Users\benja\OneDrive\Desktop\Entrega\EspaciateUTN-main\microservicio-espacios\src\main\java\com\utn\espacios\dto\EspacioResponseDTO.java
+C:\Users\benja\OneDrive\Desktop\Entrega\EspaciateUTN-main\microservicio-espacios\src\main\java\com\utn\espacios\entity\Espacio.java
+C:\Users\benja\OneDrive\Desktop\Entrega\EspaciateUTN-main\microservicio-espacios\src\main\java\com\utn\espacios\entity\EstadoEspacio.java
+C:\Users\benja\OneDrive\Desktop\Entrega\EspaciateUTN-main\microservicio-espacios\src\main\java\com\utn\espacios\entity\TipoEspacio.java
+C:\Users\benja\OneDrive\Desktop\Entrega\EspaciateUTN-main\microservicio-espacios\src\main\java\com\utn\espacios\EspaciosApplication.java
+C:\Users\benja\OneDrive\Desktop\Entrega\EspaciateUTN-main\microservicio-espacios\src\main\java\com\utn\espacios\exception\BadRequestException.java
+C:\Users\benja\OneDrive\Desktop\Entrega\EspaciateUTN-main\microservicio-espacios\src\main\java\com\utn\espacios\exception\GlobalExceptionHandler.java
+C:\Users\benja\OneDrive\Desktop\Entrega\EspaciateUTN-main\microservicio-espacios\src\main\java\com\utn\espacios\exception\ResourceNotFoundException.java
+C:\Users\benja\OneDrive\Desktop\Entrega\EspaciateUTN-main\microservicio-espacios\src\main\java\com\utn\espacios\repository\EspacioRepository.java
+C:\Users\benja\OneDrive\Desktop\Entrega\EspaciateUTN-main\microservicio-espacios\src\main\java\com\utn\espacios\service\EspacioService.java
+C:\Users\benja\OneDrive\Desktop\Entrega\EspaciateUTN-main\microservicio-espacios\src\main\java\com\utn\espacios\service\EspacioServiceImpl.java

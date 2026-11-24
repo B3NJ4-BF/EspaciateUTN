@@ -91,10 +91,6 @@ public class EspacioServiceImpl implements EspacioService {
         return convertir(espacioRepository.save(espacio));
     }
 
-       
-                                                                               
-                                                                                        
-       
     @Override
     @Transactional(readOnly = true)
     public List<EspacioResponseDTO> buscarDisponiblesPorFiltro(
@@ -151,4 +147,3 @@ public class EspacioServiceImpl implements EspacioService {
         return EspacioResponseDTO.desdeEntidad(espacio);
     }
 }
-

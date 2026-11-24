@@ -67,11 +67,6 @@ public class Espacio {
         }
     }
 
-       
-                                                                             
-                                                                              
-                                         
-       
     public boolean cumpleConCupoMinimo(int cantidadPersonas) {
         if (cantidadPersonas <= 0 || capacidadMax == null || cantidadPersonas > capacidadMax
                 || tipoEspacio == null) {
@@ -85,10 +80,6 @@ public class Espacio {
         return tipoEspacio != TipoEspacio.BOX_ESTUDIO;
     }
 
-       
-                                                                                  
-                                                                                          
-       
     public boolean cumpleConRequerimientos(
             int cantidadPersonas,
             Boolean requiereProyector,
