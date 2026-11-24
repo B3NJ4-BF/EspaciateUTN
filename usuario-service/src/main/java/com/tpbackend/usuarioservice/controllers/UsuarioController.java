@@ -21,13 +21,11 @@ public class UsuarioController {
 
     private final UsuarioService usuarioService;
 
-
     @PostMapping
     public ResponseEntity<UsuarioResponseDTO> registrarUsuario(@Valid @RequestBody UsuarioRequestDTO dto) {
         UsuarioResponseDTO usuarioCreado = usuarioService.registrarUsuario(dto);
         return ResponseEntity.status(HttpStatus.CREATED).body(usuarioCreado);
     }
-
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> eliminar(@PathVariable @Positive(message = "El ID debe ser positivo") Long id) {
@@ -40,7 +38,6 @@ public class UsuarioController {
         UsuarioResponseDTO usuario = usuarioService.obtenerPorId(id);
         return ResponseEntity.ok(usuario);
     }
-
 
     @GetMapping
     public ResponseEntity<List<UsuarioResponseDTO>> listarTodos() {

@@ -6,7 +6,7 @@
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
         <version>3.5.7</version>
-        <relativePath/>                                       
+        <relativePath/>
     </parent>
     <groupId>com.tpbackend</groupId>
     <artifactId>usuario-service</artifactId>

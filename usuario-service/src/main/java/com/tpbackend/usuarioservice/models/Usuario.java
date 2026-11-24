@@ -1,6 +1,5 @@
 package com.tpbackend.usuarioservice.models;
 
-
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -38,5 +37,5 @@ public class Usuario {
 
     @NotBlank(message = "El rol es obligatorio")
     @Column(nullable = false, length = 20)
-    private String rol;                                            
+    private String rol;
 }

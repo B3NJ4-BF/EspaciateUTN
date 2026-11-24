@@ -1,0 +1,11 @@
+com\tpbackend\usuarioservice\models\Usuario$UsuarioBuilder.class
+com\tpbackend\usuarioservice\services\UsuarioService.class
+com\tpbackend\usuarioservice\dtos\UsuarioResponseDTO$UsuarioResponseDTOBuilder.class
+com\tpbackend\usuarioservice\dtos\UsuarioResponseDTO.class
+com\tpbackend\usuarioservice\exceptions\GlobalExceptionHandler.class
+com\tpbackend\usuarioservice\models\Usuario.class
+com\tpbackend\usuarioservice\repositories\UsuarioRepository.class
+com\tpbackend\usuarioservice\controllers\UsuarioController.class
+com\tpbackend\usuarioservice\dtos\UsuarioRequestDTO$UsuarioRequestDTOBuilder.class
+com\tpbackend\usuarioservice\UsuarioServiceApplication.class
+com\tpbackend\usuarioservice\dtos\UsuarioRequestDTO.class

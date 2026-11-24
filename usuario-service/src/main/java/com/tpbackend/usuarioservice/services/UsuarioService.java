@@ -33,7 +33,6 @@ public class UsuarioService {
     }
     private final PasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
-                                                                  
     public UsuarioResponseDTO registrarUsuario(UsuarioRequestDTO dto) {
         if (usuarioRepository.existsByEmail(dto.getEmail())) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "El email ya se encuentra registrado.");
@@ -59,14 +58,12 @@ public class UsuarioService {
         return r;
     }
 
-                                      
     public UsuarioResponseDTO obtenerPorId(Long id) {
         Usuario usuario = usuarioRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Usuario no encontrado con ID: " + id));
         return mapearAResponseDTO(usuario);
     }
 
-                                   
     public List<UsuarioResponseDTO> listarTodos() {
         return usuarioRepository.findAll()
                 .stream()
@@ -74,7 +71,6 @@ public class UsuarioService {
                 .collect(Collectors.toList());
     }
 
-                                                                           
     public void eliminarUsuario(Long id) {
         Usuario usuario = usuarioRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,
